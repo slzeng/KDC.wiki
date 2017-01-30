@@ -11,11 +11,11 @@ After working out the homogeneous transformation for each joint, to get the tip 
 
 Once this was figured out, the task of setting up fmincon was easy. The minimizing function took in the roll, pitch and you and found where the tip was using the forward kinematics. It then found the Euclidean distance of the tip from the target position and used this as the score. The constraint function took in the obstacles and checked to make sure none of the links were intersecting the spheres. 
 
-**Part 2 **
+**Part 2**
 
 Part 2 followed in very much the same stride as part 1. To calculate the derivative symbolic math was used to get the forward kinematics homogeneous transformation. The jacobian of this was found using the jacobian function in matlab. The result was then converted to Matlab code so that it could be used in the objective function. If X were to be defined as the state, that is x, y, z and the quaternion,  and were to be defined as the roll, pitch and yaw then the derivative would be given by X= Xroll1 Xpitch1Xyaw1; ... Xrolln XpitchnXyawn for a n-link robot. This was calculated and passed as an output of the objective function. 
 
-**Part 3 **
+**Part 3**
 
 In general we found that using the derivative during optimization greatly increased the run time. For example, using the same obstacles, bounds and starting position, the interior-point algorithm found the solution in 0.57 seconds, while using the derivative with the optimization took 29.1 seconds. This is just length of time to run the optimization routine. If the time taken to calculate the jacobian using the symbolic math were included then the run time would be 48.8 seconds. It is obvious that the symbolic math takes so much time especially so when the jacobian need to be calculated. We theorize that the optimization itself takes long because the values of roll, pitch and yaw need to be plugged into the jacobian function and evaluated so this may take some time. 
 

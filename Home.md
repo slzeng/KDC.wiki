@@ -22,3 +22,90 @@ In general we found that using the derivative during optimization greatly increa
 ![Algorithm Comparison Table](https://github.com/slzeng/KDC/blob/master/comparison%20table.PNG)
 
 As it can be seen from the results, the interior-point algorithm had the shortest run time with and without the derivative. Additionally, the interior-point algorithm consistently found the target while the other algorithms did not perform as well. 
+
+**Part 4** 
+
+The first minimum was found by fmincon. The subsequent minimas were found by taking the first solution found and changing the sign of some of the angles and using this as the new starting point for the optimization. Thus alternate local minimas were found. 
+
+Target- [0.1; -.15; 2; 1; 0; 0; 0]
+Minimum found by fmincon:
+
+Roll = 2.4053     
+       1.0416
+       -0.4800
+       -1.0291 
+
+
+Yaw =-0.8584
+     -1.9404
+     0.2703
+     -0.7787
+
+State = 0.1000
+       -0.1500
+        2.0000
+        1.0000
+        0.0000
+        0.0000
+        0.0000
+
+![Image of 1st Minima Found by fmincon](https://github.com/slzeng/KDC/blob/master/1st.PNG)
+
+2nd Local Minima for same target 
+
+Roll = 2.0085
+       0.7241
+       -0.1206
+       -2.1018
+
+Pitch = -13.4578
+        -9.5568
+        7.2727
+       -2.8397 
+
+Yaw = -1.2339
+      -1.3657
+       0.5832
+       -0.9574 
+
+State=  0.1000
+       -0.1500
+        2.0000
+        1.0000
+       -0.0000
+       -0.0000
+        0.0000
+![Image of 2nd Minima Found by fmincon](https://github.com/slzeng/KDC/blob/master/2nd.PNG)
+
+3rd Minima for same target 
+
+state = 0.1000
+       -0.1500
+        2.0000
+        1.0000
+        0.0000
+       -0.0000
+        0.0000
+
+
+Roll = 2.2928
+       0.9862
+      -0.0990
+      -1.4951
+
+
+Pitch =-13.5518
+       -9.7395
+       -6.8811
+       -2.7670
+
+
+Yaw = -1.3551
+      -2.5839
+      -1.2320
+      -0.2013
+
+![Image of 3rd Minima Found by fmincon](https://github.com/slzeng/KDC/blob/master/3rd.PNG)
+
+
+

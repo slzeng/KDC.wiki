@@ -1,6 +1,3 @@
-Welcome to the KDC wiki!
-
-
 Code- https://github.com/slzeng/KDC/archive/master.zip
 
 **Part 1** 

@@ -16,7 +16,7 @@ Part 2 followed in very much the same stride as part 1. To calculate the derivat
 
 In general we found that using the derivative during optimization greatly increased the run time. For example, using the same obstacles, bounds and starting position, the interior-point algorithm found the solution in 0.57 seconds, while using the derivative with the optimization took 29.1 seconds. This is just length of time to run the optimization routine. If the time taken to calculate the jacobian using the symbolic math were included then the run time would be 48.8 seconds. It is obvious that the symbolic math takes so much time especially so when the jacobian needs to be calculated. We theorize that the optimization itself takes long because the values of roll, pitch and yaw need to be plugged into the jacobian function and evaluated so this may take some time. 
 
-![Algorithm Comparison Table](https://github.com/slzeng/KDC/blob/master/comparison%20table.PNG)
+![Algorithm Comparison Table](https://github.com/slzeng/KDC/blob/master/comparison_table.png)
 
 As it can be seen from the results, the interior-point algorithm had the shortest run time with and without the derivative. Additionally, the interior-point algorithm consistently found the target while the other algorithms did not perform as well. 
 
